@@ -1,0 +1,20 @@
+{
+  "author": "Shahnawaz Khurram",
+  "organization": "Signal Research Lab",
+  "cpp17_accelerated": true,
+  "clean_jammed": {
+    "jammer_suppression_db": 19.15,
+    "raw_corr_snr_db": 8.91,
+    "crpa_corr_snr_db": 23.87,
+    "est_code_phase_chips": 210.0,
+    "sqm_secondary_peak_ratio": 0.032,
+    "spoofing_detected": false
+  },
+  "spoofed_jammed": {
+    "jammer_suppression_db": 18.71,
+    "crpa_corr_snr_db": 22.82,
+    "sqm_secondary_peak_ratio": 0.948,
+    "spoofing_detected": true
+  },
+  "sample_iq_sha256": "488bd05e9e8904ddfe430b477842a3354cd04e49197293c453146d50c6edcd91"
+}

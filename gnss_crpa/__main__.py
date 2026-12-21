@@ -19,9 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("benchmark")
     args = ap.parse_args(argv)
     if args.self_test or args.cmd == "self-test":
-        m = synthesize_crpa_gnss_capture(spoof_delay_chips=None)
-        r = process_crpa_antijam_and_spoof(m)
-        out = {"author": "Shahnawaz Khurram", "organization": "Signal Research Lab", "command": "self-test", "jammer_suppression_db": r["jammer_suppression_db"], "raw_corr_snr_db": r["raw_corr_snr_db"], "crpa_corr_snr_db": r["crpa_corr_snr_db"], "est_code_phase_chips": r["est_code_phase_chips"], "spoofing_detected": r["spoofing_detected"]}
+        r = process_crpa_antijam_and_spoof(synthesize_crpa_gnss_capture(spoof_delay_chips=None))
+        out = {"author": "Shahnawaz Khurram", "organization": "Signal Research Lab", "command": "self-test", "cpp17_accelerated": r["cpp_backend"], "jammer_suppression_db": r["jammer_suppression_db"], "raw_corr_snr_db": r["raw_corr_snr_db"], "crpa_corr_snr_db": r["crpa_corr_snr_db"], "est_code_phase_chips": r["est_code_phase_chips"], "spoofing_detected": r["spoofing_detected"]}
         print(json.dumps(out, indent=2))
         return 0 if r["jammer_suppression_db"] > 15.0 and not r["spoofing_detected"] else 1
     if args.cmd == "synth":
@@ -37,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
         t0 = time.perf_counter()
         r = process_crpa_antijam_and_spoof({"rx": raw, "fs": 2_046_000.0, "sat_az_deg": 12.0})
         dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        out = {"author": "Shahnawaz Khurram", "organization": "Signal Research Lab", "command": "analyze", "input_sha256": sha256_file(args.input), "processing_time_ms": dt_ms, "jammer_suppression_db": r["jammer_suppression_db"], "crpa_corr_snr_db": r["crpa_corr_snr_db"], "est_code_phase_chips": r["est_code_phase_chips"], "sqm_secondary_peak_ratio": r["sqm_secondary_peak_ratio"], "spoofing_detected": r["spoofing_detected"]}
+        out = {"author": "Shahnawaz Khurram", "organization": "Signal Research Lab", "command": "analyze", "cpp17_accelerated": r["cpp_backend"], "input_sha256": sha256_file(args.input), "processing_time_ms": dt_ms, "jammer_suppression_db": r["jammer_suppression_db"], "crpa_corr_snr_db": r["crpa_corr_snr_db"], "est_code_phase_chips": r["est_code_phase_chips"], "sqm_secondary_peak_ratio": r["sqm_secondary_peak_ratio"], "spoofing_detected": r["spoofing_detected"]}
         if args.json_out:
             args.json_out.parent.mkdir(parents=True, exist_ok=True)
             args.json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")

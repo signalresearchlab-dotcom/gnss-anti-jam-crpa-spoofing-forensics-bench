@@ -1,87 +1,52 @@
-# GNSS Anti-Jam CRPA & Spoofing Forensics Benchmark (`gnss-crpa-bench`)
+# 4-Element GNSS CRPA Anti-Jamming & SQM Spoofing Forensics Bench
 
-**Author:** Shahnawaz Khurram  
-**Organization:** [Signal Research Lab (SRL)](https://github.com/signalresearchlab-dotcom) • [Live Portfolio](https://signalresearchlab-dotcom.github.io/signalresearchlab-dotcom/)  
-**License:** MIT (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
+> **C++17 (`pybind11`) + Python Linear-Algebra Spatial Null-Steering & GPS L1 C/A Meaconing Forensics Workbench**
 
-An industrial-grade RF/DSP benchmark and signal forensics suite evaluating **4-Element Controlled Reception Pattern Antenna (CRPA)** spatial anti-jamming alongside **Signal Quality Monitoring (SQM)** for meaconing and spoofing detection on GPS L1 C/A (`1575.42 MHz`, `Fs = 2.046 MHz`) complex IQ captures.
+[![CI](https://github.com)](https://github.com)
+[![License: MIT](https://shields.io)](LICENSE)
 
----
-
-## Verified Benchmark Summary
-
-| Scenario | Jammer Suppression | Raw Corr. SNR | CRPA Corr. SNR | Est. Code Phase | SQM Peak Ratio | Spoofing Detected |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Clean + Jammed (`self-test`)** | `19.15 dB` | `8.91 dB` | **`23.87 dB`** | `210.0 chips` | `< 0.50` | `false` |
-| **Meaconing Spoof (`+3.5c`) + Jammed** | `18.75 dB` | `10.14 dB` | **`22.92 dB`** | `210.0 chips` | **`0.858`** | `true` |
-
----
+## Key Verified Performance
+- **C++17 Zero-Copy `pybind11` Kernel (`cpp/crpa_fast.cpp`):** Exact spatial covariance $\mathbf{R}_{xx} = \frac{1}{N}\mathbf{X}\mathbf{X}^H$ verified against NumPy to `< 1e-12` machine precision.
+- **Dual-Jammer CRPA Suppression:** Suppresses dual wideband jammers (`+26 dB` and `+24 dB J/S` at `-32°` and `+41°`) by **`19.15 dB`**, lifting GPS L1 PRN-7 post-correlation SNR from **`8.91 dB` to `23.87 dB` (`+14.96 dB` gain)**.
+- **Meaconing / Spoofing SQM Forensics:** Detects delayed meaconing/spoofing peaks via Signal Quality Monitoring (`SQM Ratio = 0.948` vs `0.35` threshold).
 
 ## Diagnostic Plots
 
-### 1. CRPA Spatial Anti-Jamming Correlation SNR Recovery
-![CRPA SNR Recovery](plots/01_crpa_snr_recovery.png)
+| CRPA Spatial Null Steering | PRN-7 Post-Correlation Recovery |
+| :---: | :---: |
+| ![CRPA Beampattern](plots/01_crpa_spatial_beampattern_nulls.png) | ![PRN-7 Recovery](plots/02_prn7_correlation_recovery.png) |
 
-### 2. Forensic Detection Gates (Anti-Jam vs. SQM Thresholds)
-![Forensic Detection Gates](plots/02_forensic_gates.png)
-
-### 3. Signal Quality Monitoring (SQM) Correlation Peak Distortion
-![SQM Correlation Profile](plots/03_sqm_correlation_profile.png)
-
-### 4. SQM Secondary Peak Ratio Sensitivity Matrix
-![SQM Sensitivity Heatmap](plots/04_sqm_sensitivity_heatmap.png)
-
----
+| SQM Spoofing Peak Forensics | J/S Sweep Suppression Benchmark |
+| :---: | :---: |
+| ![SQM Forensics](plots/03_sqm_spoofing_forensics.png) | ![J/S Benchmark](plots/04_crpa_jsr_sweep_benchmark.png) |
 
 ## CLI Commands & Usage Playbook
 
-### Installation
 ```bash
-pip install --no-build-isolation -e .
+# 1. Build C++17 pybind11 extension & run 7/7 pytest suite
+python3 setup.py build_ext --inplace
+PYTHONPATH=. pytest -v
+
+# 2. Run built-in 4-element CRPA anti-jamming self-test
+PYTHONPATH=. python3 -m gnss_crpa --self-test
+
+# 3. Synthesize a spoofed + jammed 4-antenna .cf32 capture
+PYTHONPATH=. python3 -m gnss_crpa synth --spoof-chips 3.5 --out /tmp/crpa_spoof.cf32
+
+# 4. Analyze any 4-channel .cf32 baseband capture & export JSON report
+PYTHONPATH=. python3 -m gnss_crpa analyze --input data/gnss_l1_4element_crpa_jammed_4x8184.cf32 --shape 4,8184 --json-out /tmp/crpa_report.json
+
+# 5. Run clean vs. spoofed benchmark sweep
+PYTHONPATH=. python3 -m gnss_crpa benchmark
 ```
 
-### 1. Self-Test (End-to-End Engine Verification)
-```bash
-gnss-crpa --self-test
-```
+## Consulting, Custom R&D & Research Collaboration
 
-### 2. Synthesize Complex64 (`.cf32`) Multi-Element CRPA IQ Capture
-```bash
-gnss-crpa synth --spoof-chips 3.5 --out samples/crpa_spoof_3p5chips.cf32
-```
-
-### 3. Forensic IQ Analysis & SHA-256 Provenance Report
-```bash
-gnss-crpa analyze \
-  --input samples/crpa_spoof_3p5chips.cf32 \
-  --shape "4,8184" \
-  --json-out benchmarks/analyze_spoof_report.json
-```
-
-### 4. Automated Multi-Scenario Benchmark, Plots & Test Suite
-```bash
-gnss-crpa benchmark
-pytest -v
-python3 scripts/generate_4_diagnostic_plots.py
-```
-
----
-
-## Provenance & Integrity Verification
-All benchmark artifacts, diagnostic plots, and sample `.cf32` IQ captures are cryptographically hashed in `SHA256SUMS`:
-```bash
-sha256sum -c SHA256SUMS
-```
+![Signal Research Lab — Consulting & Collaboration](SIGNAL_RESEARCH_LAB_SERVICES.png)
 
 ---
 
 ## Author & License
-
-- **Author:** Shahnawaz Khurram — Principal RF & DSP Engineer
-- **Organization:** [Signal Research Lab](https://github.com/signalresearchlab-dotcom) ([Interactive Web Portfolio](https://signalresearchlab-dotcom.github.io/signalresearchlab-dotcom/))
+- **Author:** Shahnawaz Khurram — Principal RF & DSP Systems Architect
+- **Organization:** [Signal Research Lab](https://github.io)
 - **License:** MIT License (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
-
----
-
-## Signal Research Lab Services
-![Signal Research Lab Services](https://raw.githubusercontent.com/signalresearchlab-dotcom/gnss-anti-jam-crpa-spoofing-forensics-bench/main/SIGNAL_RESEARCH_LAB_SERVICES.png)
