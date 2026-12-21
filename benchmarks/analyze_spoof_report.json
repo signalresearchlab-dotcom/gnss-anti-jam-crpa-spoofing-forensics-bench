@@ -1,0 +1,12 @@
+{
+  "author": "Shahnawaz Khurram",
+  "organization": "Signal Research Lab",
+  "command": "analyze",
+  "input_sha256": "27ca401e0a4902241057b64c19d65a1672d4584cef91c1dca2d668d1d749b699",
+  "processing_time_ms": 86.24,
+  "jammer_suppression_db": 18.75,
+  "crpa_corr_snr_db": 22.92,
+  "est_code_phase_chips": 210.0,
+  "sqm_secondary_peak_ratio": 0.858,
+  "spoofing_detected": true
+}

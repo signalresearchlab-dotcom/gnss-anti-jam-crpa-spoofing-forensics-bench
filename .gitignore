@@ -6,4 +6,3 @@ dist/
 build/
 .venv/
 venv/
-*.cf32

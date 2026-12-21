@@ -1,0 +1,21 @@
+{
+  "author": "Shahnawaz Khurram",
+  "organization": "Signal Research Lab",
+  "command": "benchmark",
+  "results": [
+    {
+      "scenario": "clean-jammed",
+      "jammer_suppression_db": 19.15,
+      "crpa_corr_snr_db": 23.87,
+      "sqm_ratio": 0.032,
+      "spoofing_detected": false
+    },
+    {
+      "scenario": "spoofed-jammed",
+      "jammer_suppression_db": 18.75,
+      "crpa_corr_snr_db": 22.92,
+      "sqm_ratio": 0.858,
+      "spoofing_detected": true
+    }
+  ]
+}
