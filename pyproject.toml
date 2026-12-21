@@ -16,3 +16,6 @@ dependencies = [
 
 [project.scripts]
 gnss-crpa = "gnss_crpa.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["gnss_crpa*"]
