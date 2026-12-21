@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnss-crpa-bench"
+version = "0.1.0"
+description = "GNSS Anti-Jam CRPA & Spoofing Forensics Benchmark"
+authors = [{ name = "Shahnawaz Khurram" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "matplotlib",
+]
+
+[project.scripts]
+gnss-crpa = "gnss_crpa.__main__:main"

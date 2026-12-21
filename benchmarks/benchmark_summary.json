@@ -1,0 +1,21 @@
+{
+  "author": "Shahnawaz Khurram",
+  "organization": "Signal Research Lab",
+  "plot_artifact": "benchmarks/crpa_forensic_benchmark.png",
+  "clean_jammed": {
+    "jammer_suppression_db": 19.15,
+    "raw_corr_snr_db": 8.91,
+    "crpa_corr_snr_db": 23.87,
+    "est_code_phase_chips": 210.0,
+    "sqm_secondary_peak_ratio": 0.032,
+    "spoofing_detected": false
+  },
+  "spoofed_jammed": {
+    "jammer_suppression_db": 18.71,
+    "raw_corr_snr_db": 10.14,
+    "crpa_corr_snr_db": 22.82,
+    "est_code_phase_chips": 210.0,
+    "sqm_secondary_peak_ratio": 0.948,
+    "spoofing_detected": true
+  }
+}

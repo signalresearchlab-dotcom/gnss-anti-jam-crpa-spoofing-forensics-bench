@@ -1,0 +1,31 @@
+name: GNSS CRPA Forensic Benchmark & CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  test-and-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy matplotlib pytest
+      - name: Run unit & CLI tests
+        run: PYTHONPATH=. pytest -v
+      - name: Run CRPA CLI benchmark
+        run: PYTHONPATH=. python3 -m gnss_crpa benchmark
+      - name: Generate forensic benchmark plots
+        run: PYTHONPATH=. python3 scripts/generate_forensic_plots.py
+      - name: Upload benchmark artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crpa-forensic-benchmarks
+          path: benchmarks/
