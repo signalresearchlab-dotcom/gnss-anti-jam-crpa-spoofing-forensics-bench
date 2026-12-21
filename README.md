@@ -1,7 +1,7 @@
 # GNSS Anti-Jam CRPA & Spoofing Forensics Benchmark (`gnss-crpa-bench`)
 
 **Author:** Shahnawaz Khurram  
-**Organization:** Signal Research Lab (SRL)  
+**Organization:** [Signal Research Lab (SRL)](https://github.com/signalresearchlab-dotcom) • [Live Portfolio](https://signalresearchlab-dotcom.github.io/signalresearchlab-dotcom/)  
 **License:** MIT (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
 
 An industrial-grade RF/DSP benchmark and signal forensics suite evaluating **4-Element Controlled Reception Pattern Antenna (CRPA)** spatial anti-jamming alongside **Signal Quality Monitoring (SQM)** for meaconing and spoofing detection on GPS L1 C/A (`1575.42 MHz`, `Fs = 2.046 MHz`) complex IQ captures.
@@ -72,6 +72,14 @@ All benchmark artifacts, diagnostic plots, and sample `.cf32` IQ captures are cr
 ```bash
 sha256sum -c SHA256SUMS
 ```
+
+---
+
+## Author & License
+
+- **Author:** Shahnawaz Khurram — Principal RF & DSP Engineer
+- **Organization:** [Signal Research Lab](https://github.com/signalresearchlab-dotcom) ([Interactive Web Portfolio](https://signalresearchlab-dotcom.github.io/signalresearchlab-dotcom/))
+- **License:** MIT License (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
 
 ---
 
