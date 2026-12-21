@@ -84,4 +84,4 @@ sha256sum -c SHA256SUMS
 ---
 
 ## Signal Research Lab Services
-![Signal Research Lab Services](SIGNAL_RESEARCH_LAB_SERVICES.png)
+![Signal Research Lab Services](https://github.com/signalresearchlab-dotcom)
