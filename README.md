@@ -84,4 +84,4 @@ sha256sum -c SHA256SUMS
 ---
 
 ## Signal Research Lab Services
-![Signal Research Lab Services](https://github.com/signalresearchlab-dotcom)
+![Signal Research Lab Services](https://raw.githubusercontent.com/signalresearchlab-dotcom/gnss-anti-jam-crpa-spoofing-forensics-bench/main/SIGNAL_RESEARCH_LAB_SERVICES.png)
